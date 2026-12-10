@@ -1,0 +1,62 @@
+name: Sync Upstream Rules (merged)
+
+# All rule-sets sync from upstream in this one pipeline:
+# MetaCubeX/meta-rules-dat (sing branch), SukkaLab/ruleset.skk.moe,
+# Google official goog.json, gaoyifan china46, pmkol china_domain_list,
+# Loyalsoldier reject-list, TG-Twilight AWAvenue, NobyDa WeChat, and the
+# frozen blackmatrix7 sets being gradually replaced.
+# Upstream MetaCubeX sing branch updated ~10:37 UTC on 2026-12-10, so this
+# runs at 17:00 UTC daily, about 6 hours after upstream. Sukka and
+# goog.json update earlier in the day and are picked up in the same run.
+# Google IP uses the full official goog.json, re-fetched every run.
+
+on:
+  schedule:
+    - cron: '0 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Latest sing-box CLI
+        run: |
+          TAG=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest | jq -r .tag_name)
+          VERSION=${TAG#v}
+          echo "Installing sing-box version $VERSION"
+          curl -LO "https://github.com/SagerNet/sing-box/releases/download/${TAG}/sing-box-${VERSION}-linux-amd64.tar.gz"
+          tar -xzf "sing-box-${VERSION}-linux-amd64.tar.gz"
+          sudo mv "sing-box-${VERSION}-linux-amd64/sing-box" /usr/local/bin/
+          rm -rf "sing-box-${VERSION}-linux-amd64.tar.gz" "sing-box-${VERSION}-linux-amd64"
+          sing-box version
+
+      - name: Build merged rule-sets from upstream
+        run: |
+          python3 merge/build.py
+          mkdir -p rule
+          cp merge/out/rule/*.json merge/out/rule/*.srs rule/
+          ls rule/*.srs | wc -l
+
+      - name: Commit and Push Updated Rules
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add rule/*.srs rule/*.json
+          if git status --porcelain | grep -q .; then
+            git commit -m "auto: sync upstream merged rule sets $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            git push origin main
+            echo "Rules updated and pushed successfully."
+          else
+            echo "No changes detected."
+          fi
