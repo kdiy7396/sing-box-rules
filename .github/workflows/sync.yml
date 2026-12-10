@@ -1,9 +1,10 @@
 name: Daily Sync and Compile Rules
 
 on:
-  schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch:
+  # Schedule disabled 2026-12-10: superseded by sync-merge.yml, which
+    # syncs all rule-sets from upstream daily at 17:00 UTC (~6h after
+      # the MetaCubeX sing branch update). Kept for manual runs only.
+      workflow_dispatch:
 
 permissions:
   contents: write
