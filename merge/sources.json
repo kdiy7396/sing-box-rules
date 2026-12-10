@@ -1,0 +1,336 @@
+{
+  "blackmatrix_base": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule",
+  "categories": [
+    {
+      "blackmatrix": "Clash/BiliBili/BiliBili.yaml",
+      "meta": "bilibili",
+      "mode": "union",
+      "name": "BiliBili",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Whatsapp/Whatsapp.yaml",
+      "meta": "whatsapp",
+      "mode": "meta",
+      "name": "Whatsapp",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Google/Google.yaml",
+      "meta": "google",
+      "mode": "union",
+      "name": "Google",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Epic/Epic.yaml",
+      "meta": "epicgames",
+      "mode": "meta",
+      "name": "Epic",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Steam/Steam.yaml",
+      "meta": "steam",
+      "mode": "meta",
+      "name": "Steam",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "QuantumultX/TikTok/TikTok.list",
+      "meta": "tiktok",
+      "mode": "meta",
+      "name": "TikTok",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/OpenAI/OpenAI.yaml",
+      "meta": "openai",
+      "mode": "meta",
+      "name": "OpenAI",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Apple/Apple_Classical.yaml",
+      "meta": "apple",
+      "mode": "union",
+      "name": "Apple",
+      "region": "split-cn-suffix"
+    },
+    {
+      "blackmatrix": "Clash/YouTube/YouTube.yaml",
+      "meta": "youtube",
+      "mode": "union",
+      "name": "YouTube",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/JingDong/JingDong.yaml",
+      "meta": "jd",
+      "mode": "union",
+      "name": "JingDong",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Tencent/Tencent_Classical.yaml",
+      "meta": "tencent",
+      "mode": "union",
+      "name": "Tencent",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Baidu/Baidu.yaml",
+      "meta": "baidu",
+      "mode": "union",
+      "name": "Baidu",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Global/Global_Classical.yaml",
+      "meta": "geolocation-!cn",
+      "mode": "union",
+      "name": "Global",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Alibaba/Alibaba_Classical.yaml",
+      "meta": "alibaba",
+      "mode": "union",
+      "name": "Alibaba",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/WangSuKeJi/WangSuKeJi.yaml",
+      "meta": "wangsu",
+      "mode": "union",
+      "name": "WangSuKeJi",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/Huawei/Huawei.yaml",
+      "meta": "huawei",
+      "mode": "union",
+      "name": "Huawei",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/AppleProxy/AppleProxy.yaml",
+      "mode": "frozen",
+      "name": "AppleProxy",
+      "region": "foreign"
+    },
+    {
+      "blackmatrix": "Clash/AppleID/AppleID.yaml",
+      "mode": "frozen",
+      "name": "AppleID",
+      "region": "foreign"
+    },
+    {
+      "extra_domain": [
+        "client.schwab.com",
+        "www.schwab.com",
+        "sws-gateway-nr.schwab.com",
+        "jfk2-mobile-api-gateway.schwab.com",
+        "tsdrs.schwab.com",
+        "rtcontent.schwab.com",
+        "style.schwab.com",
+        "international.schwab.com",
+        "client.schwabcdn.com"
+      ],
+      "meta": "schwab",
+      "mode": "meta",
+      "name": "Schwab",
+      "region": "foreign"
+    },
+    {
+      "exclude_meta": "schwab",
+      "meta": "category-finance",
+      "mode": "meta",
+      "name": "category-finance",
+      "region": "split-cn-suffix"
+    }
+  ],
+  "comment": "Gradual blackmatrix -> MetaCubeX replacement. Domain/IP always separate, never Classical-mixed. Schwab split out of category-finance. Google all-proxy incl .cn. Apple CDN direct, other Apple proxy. Domestic/foreign vendor split cancelled by Micheal 2026-12-10. sukka-domestic-cdn deduplicated against Baidu/Tencent/BiliBili/Alibaba/JingDong/Huawei/WangSuKeJi. Google IP = full official goog.json, fetched fresh on every build (daily workflow syncs upstream CIDR). CN games: games-cn = Meta category-games-cn + tencent-games + netease + explicit CDN suffixes; games-cn-ip = Tencent AS45090/AS132203 + NetEase AS45062 (game servers/update CDN often IP-direct, no SNI).",
+  "extra_sets": [
+    {
+      "name": "sukka-domestic-cdn",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/non_ip/domestic_cdn.json"
+      ]
+    },
+    {
+      "name": "sukka-cdn",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/non_ip/cdn.json",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/ip/cdn.json"
+      ]
+    },
+    {
+      "name": "sukka-ai",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/non_ip/ai.json",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/ip/ai.json"
+      ]
+    },
+    {
+      "name": "sukka-apple-cn",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/non_ip/apple_cn.json"
+      ]
+    },
+    {
+      "name": "sukka-microsoft-cdn",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/non_ip/microsoft_cdn.json"
+      ]
+    },
+    {
+      "name": "sukka-stream-us",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/non_ip/stream_us.json",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/sing-box/ip/stream_us.json"
+      ]
+    },
+    {
+      "name": "google-official",
+      "urls": [
+        "https://www.gstatic.com/ipranges/goog.json"
+      ]
+    },
+    {
+      "name": "games-cn",
+      "urls": [
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/category-games-cn.json",
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/tencent-games.json",
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/netease.json"
+      ],
+      "explicit_suffixes": [
+        "honorofkings.com",
+        "neteasegamesglobal.com",
+        "easebar.net",
+        "taptap.cn",
+        "taptap.com",
+        "dnsv1.com",
+        "qcloudcdn.com",
+        "cdn-go.cn",
+        "tencentcs.com",
+        "qcloud.com"
+      ]
+    },
+    {
+      "name": "netease",
+      "urls": [
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/netease.json"
+      ],
+      "explicit_suffixes": [
+        "neteasegamesglobal.com",
+        "easebar.net",
+        "neteasegames.com"
+      ]
+    },
+    {
+      "name": "tencent-games",
+      "urls": [
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/tencent-games.json"
+      ],
+      "explicit_suffixes": [
+        "honorofkings.com",
+        "dnsv1.com",
+        "qcloudcdn.com",
+        "cdn-go.cn",
+        "tencentcs.com",
+        "qcloud.com"
+      ]
+    },
+    {
+      "name": "games-cn-ip",
+      "urls": [
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/asn/AS45090.json",
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/asn/AS132203.json",
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/asn/AS45062.json"
+      ]
+    },
+    {
+      "name": "netease-ip",
+      "urls": [
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/asn/AS45062.json"
+      ]
+    },
+    {
+      "name": "tencent-cloud-ip",
+      "urls": [
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/asn/AS45090.json",
+        "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/asn/AS132203.json"
+      ]
+    },
+    {
+      "name": "WeChat",
+      "urls": [
+        "https://raw.githubusercontent.com/NobyDa/Script/master/Surge/WeChat.list"
+      ]
+    },
+    {
+      "name": "reject-list",
+      "urls": [
+        "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/reject-list.txt"
+      ]
+    },
+    {
+      "name": "china46",
+      "urls": [
+        "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/refs/heads/ip-lists/china46.txt"
+      ]
+    },
+    {
+      "name": "china_domain_list",
+      "urls": [
+        "https://raw.githubusercontent.com/pmkol/easymosdns/rules/china_domain_list.txt"
+      ]
+    },
+    {
+      "name": "AWAvenue-Ads-Rule-Singbox",
+      "urls": [
+        "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json"
+      ]
+    },
+    {
+      "name": "apple_services",
+      "urls": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/refs/heads/master/sing-box/non_ip/apple_services.json"
+      ]
+    },
+    {
+      "name": "OpenAI",
+      "urls": [
+        "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml"
+      ],
+      "ip_only": true
+    },
+    {
+      "name": "Steam",
+      "urls": [
+        "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml"
+      ],
+      "ip_only": true
+    },
+    {
+      "name": "Whatsapp",
+      "urls": [
+        "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Whatsapp/Whatsapp.yaml"
+      ],
+      "ip_only": true
+    }
+  ],
+  "meta_geoip_base": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geoip",
+  "meta_geosite_base": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite",
+  "aliases": {
+    "Alibaba_Classical": "Alibaba",
+    "Tencent_Classical": "Tencent",
+    "Global_Classical": "Global",
+    "Apple_Classical": "Apple"
+  },
+  "sync": {
+    "cron_utc": "0 17 * * *",
+    "note": "Upstream MetaCubeX sing branch updated ~10:37 UTC on 2026-12-10; sync runs 17:00 UTC, about 6h after upstream. Sukka/goog.json update earlier in the day and are included in the same run. Google IP (full goog.json) is re-fetched every run."
+  }
+}
