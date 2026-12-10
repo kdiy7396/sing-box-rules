@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "futu.cn",
+        "hsbc.com.cn",
+        "hsbcinsurance.com.cn",
+        "hsbcqh.com.cn",
+        "ifastps.com.cn",
+        "longbridge.cn",
+        "skytigris.cn",
+        "tigerbbs.cn"
+      ]
+    }
+  ]
+}

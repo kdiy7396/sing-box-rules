@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "app.jianguoyun.com",
+        "comet.jianguoyun.com",
+        "time.xtracloud.net"
+      ],
+      "domain_suffix": [
+        "ali-safety-video.acfun.cn",
+        "fp.ps.netease.com",
+        "goproxy.cn",
+        "music.126.net",
+        "qhimg.com",
+        "qhimgs.com",
+        "qhres.com",
+        "qhres2.com",
+        "res.netease.com",
+        "shangri-la.com",
+        "sinaimg.cn",
+        "sinaimg.com",
+        "tx-safety-video.acfun.cn",
+        "zhimg.com"
+      ]
+    }
+  ]
+}

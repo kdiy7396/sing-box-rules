@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "cdn-msp.18comic.org",
+        "cdn-msp.18comic.vip",
+        "cdn-msp.jmcomic-zzz.one",
+        "cdn-msp.jmcomic.me"
+      ],
+      "domain_keyword": [
+        "-assets.dmm.co.jp",
+        "-assets.worldsex.com",
+        "-cdn.eporner.com",
+        "-files.gitbook.io",
+        "-images.disco-api.com",
+        "-res.cloudinary.com",
+        "-thumbs.pornhost.com",
+        "-thumbs.worldsex.com",
+        "99avcdn",
+        "assets.trustpilot.net",
+        "cdn.adultempire.com",
+        "cdn.trustpilot.net",
+        "dsn.algolia.net",
+        "images.trustpilot.com",
+        "images.trustpilot.net",
+        "scripts.trustpilot.com",
+        "static.grammarly.com",
+        "static.trustpilot.com",
+        "vod-adaptive.akamaized.net",
+        "web-assets.zendesk"
+      ]
+    }
+  ]
+}
