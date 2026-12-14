@@ -3,6 +3,7 @@
   "rules": [
     {
       "domain": [
+        "antigravity.static.usercontent.goog",
         "google-ohttp-relay-safebrowsing.fastly-edge.com",
         "voice.telephony.goog"
       ],
