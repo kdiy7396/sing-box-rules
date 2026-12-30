@@ -3,6 +3,7 @@
   "rules": [
     {
       "domain": [
+        "api.deepseek.com",
         "app.jianguoyun.com",
         "assets1.xboxlive.cn",
         "assets2.xboxlive.cn",
@@ -68,8 +69,11 @@
         "heytapdownload.com",
         "hihonorcdn.com",
         "hitv.com",
+        "huazhu.com",
+        "hworld.com",
         "hycdn.cn",
         "hycdn.com",
+        "hypergryph.com",
         "iosapps.itunes.apple.com",
         "iosapps.itunes.g.aaplimg.com",
         "kwaicdn.com",
